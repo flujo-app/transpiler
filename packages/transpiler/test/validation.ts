@@ -3,6 +3,7 @@ import {runSingle} from "./_utils";
 import {Transpiler} from "../src";
 import {Validation} from "../src/validation";
 import * as abaplint from "@abaplint/core";
+import {UnknownTypesEnum} from "../src/types";
 
 describe("Validation", () => {
   it("parses an unparsed registry only once", async () => {
@@ -38,6 +39,18 @@ describe("Validation", () => {
       await runSingle(abap);
     } catch (e) {
       expect(e.message).to.contain("foo");
+    }
+  });
+
+  it("Unknown class after a run with unknownTypes runtimeError, throws error", async () => {
+    const abap = `DATA foo TYPE REF TO zcl_not_there.`;
+    await runSingle(abap, {unknownTypes: UnknownTypesEnum.runtimeError});
+
+    try {
+      await runSingle(abap);
+      expect.fail();
+    } catch (e) {
+      expect(e.message).to.contain("zcl_not_there");
     }
   });
 

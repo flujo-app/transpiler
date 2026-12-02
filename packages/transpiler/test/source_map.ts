@@ -5,7 +5,7 @@ import * as os from "os";
 import * as path from "path";
 import {execFileSync} from "child_process";
 import {Position} from "@abaplint/core";
-import {ITranspilerOptions} from "../src/types";
+import {ITranspilerOptions, UnknownTypesEnum} from "../src/types";
 import {Chunk} from "../src/chunk";
 import {runSingleMapped, validateSourceMap} from "./_utils";
 
@@ -262,7 +262,7 @@ TRY.
     foo = 4.
 ENDTRY.`;
 
-    const result = await runSingleMapped(abap, PROG_OPTIONS);
+    const result = await runSingleMapped(abap, {...PROG_OPTIONS, unknownTypes: UnknownTypesEnum.runtimeError});
     const consumer = await new sourceMap.SourceMapConsumer(JSON.parse(result!.map!));
     const jsLines = result!.js.split("\n");
     const codeCol = (l: string) => l.length - l.trimStart().length;

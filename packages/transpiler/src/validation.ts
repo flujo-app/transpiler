@@ -159,6 +159,7 @@ export class Validation {
       // missing method implementations fail when called, "is not a function"
       config.rules["implement_methods"] = false;
     } else {
+      config.syntax.errorNamespace = ".";
       config.rules["implement_methods"] = true;
     }
 
